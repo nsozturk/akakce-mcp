@@ -104,7 +104,9 @@ function extractLdProduct(htmlText: string): LdProduct | undefined {
   while ((m = re.exec(htmlText)) !== null) {
     try {
       const obj = JSON.parse(m[1]);
-      if (obj && obj["@type"] === "Product") return obj as LdProduct;
+      if (obj && (obj["@type"] === "Product" || obj["@type"] === "ProductGroup")) {
+        return obj as LdProduct;
+      }
     } catch {
       /* ignore non-product / malformed blocks */
     }
@@ -179,7 +181,13 @@ export const productDetailTool: ToolDef = {
         : Promise.resolve(undefined),
     ]);
 
-    const sellers = (pgRes?.result?.pgList ?? []).map(slimSeller);
+    const pgResult = pgRes?.result;
+    const componentSellers = (pgResult?.components ?? [])
+      .filter((c) => c.type === "pgList" && Array.isArray(c.data))
+      .flatMap((c) => c.data ?? []);
+    const sellerEntries =
+      componentSellers.length > 0 ? componentSellers : (pgResult?.pgList ?? []);
+    const sellers = sellerEntries.map(slimSeller);
     const ld = htmlText ? extractLdProduct(htmlText) : undefined;
     const image = Array.isArray(ld?.image)
       ? ld?.image[0]?.contentUrl
