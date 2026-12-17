@@ -5,8 +5,8 @@ authors:
   - family-names: "Öztürk"
     given-names: "Enes"
     alias: "nsozturk"
-version: 1.0.0
-date-released: 2026-10-24
+version: 1.0.2
+date-released: 2026-12-17
 license: MIT
 repository-code: "https://github.com/nsozturk/akakce-mcp"
 url: "https://nsozturk.github.io/akakce-mcp/"
