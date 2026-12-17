@@ -172,7 +172,7 @@ async function main() {
     return;
   }
 
-  const server = new McpServer({ name: "akakce-mcp", version: "0.2.0" });
+  const server = new McpServer({ name: "akakce-mcp", version: "1.0.1" });
 
   for (const tool of TOOLS) {
     server.registerTool(tool.name, tool.config, async (args: unknown) => {

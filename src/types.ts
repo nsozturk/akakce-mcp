@@ -115,6 +115,10 @@ export interface PgListEntry {
 export interface PgListResult {
   isEnabledSellers?: boolean;
   pgList?: PgListEntry[];
+  components?: Array<{
+    type?: string;
+    data?: PgListEntry[];
+  }>;
 }
 
 export interface PrQueryResult {

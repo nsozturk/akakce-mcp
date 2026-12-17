@@ -1,6 +1,6 @@
 {
   "name": "akakce-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Model Context Protocol (MCP) server for Akakçe (akakce.com) — Turkish price comparison, live seller prices, category browse, and authenticated user tools.",
   "type": "module",
   "main": "dist/index.js",
